@@ -1,0 +1,74 @@
+{
+  "network": "local synthetic profile",
+  "downMbit": 4,
+  "upMbit": 1,
+  "latencyMs": 80,
+  "cpuFactor": 3,
+  "readings": [
+    {
+      "r": 1,
+      "width": 375,
+      "ready": 1063,
+      "lcp": 1056,
+      "bytes": 201716
+    },
+    {
+      "r": 1,
+      "width": 390,
+      "ready": 1115,
+      "lcp": 1088,
+      "bytes": 201716
+    },
+    {
+      "r": 1,
+      "width": 414,
+      "ready": 1064,
+      "lcp": 1044,
+      "bytes": 201716
+    },
+    {
+      "r": 2,
+      "width": 375,
+      "ready": 1065,
+      "lcp": 1052,
+      "bytes": 201716
+    },
+    {
+      "r": 2,
+      "width": 390,
+      "ready": 1044,
+      "lcp": 1024,
+      "bytes": 201716
+    },
+    {
+      "r": 2,
+      "width": 414,
+      "ready": 913,
+      "lcp": 916,
+      "bytes": 201716
+    },
+    {
+      "r": 3,
+      "width": 375,
+      "ready": 1013,
+      "lcp": 1000,
+      "bytes": 201716
+    },
+    {
+      "r": 3,
+      "width": 390,
+      "ready": 910,
+      "lcp": 900,
+      "bytes": 201716
+    },
+    {
+      "r": 3,
+      "width": 414,
+      "ready": 961,
+      "lcp": 952,
+      "bytes": 201716
+    }
+  ],
+  "browser": "158.0.8127.108",
+  "under2s": 9
+}

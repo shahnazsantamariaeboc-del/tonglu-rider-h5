@@ -1,0 +1,13 @@
+**
+!dist/
+!dist/**
+!mock/
+!mock/*.py
+!tests/
+!tests/*.py
+!docs/
+!docs/openapi.json
+!docs/assets.sha256
+!THIRD_PARTY_NOTICES.txt
+**/__pycache__/
+**/*.pyc

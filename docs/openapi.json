@@ -1,0 +1,1695 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "同路小站 · 本机联调示例",
+    "version": "1.0.0",
+    "description": "仅供本机同源 H5 联调。所有信息均为虚构，数据只在内存中保留，最长 30 分钟。禁止真实信息、上传录音、定位或真实登录。无真实招聘、支付或雇用决定。请求正文限 4096 字节，路径不接收查询参数。"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "DemoSession": []
+    }
+  ],
+  "paths": {
+    "/agent/sessions": {
+      "post": {
+        "operationId": "createSession",
+        "summary": "同意后建立一次模拟会话",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Created"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "description": "同意时间必须带时区。minor 直接进入 end_minor，candidate 和 booking 均为空。固定有效期为 30 分钟，读取和写入不续期。",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSession"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/sessions/{id}": {
+      "get": {
+        "operationId": "getSession",
+        "summary": "恢复完整会话",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "description": "当前会话编号。"
+          }
+        ]
+      }
+    },
+    "/agent/sessions/{id}/messages": {
+      "post": {
+        "operationId": "postMessage",
+        "summary": "发送一条合成快捷语句",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "description": "每步仅接收当前 quick_replies 中的语句，另支持了解站点政策及转人工。政策不会推进进度。语音仅在页面模拟。",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "description": "当前会话编号。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stations": {
+      "get": {
+        "operationId": "listStations",
+        "summary": "读取完成建档后的虚构站点与时段",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stations"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "description": "距离、余量、到站提示与分机均为模拟值。无需定位。"
+      }
+    },
+    "/bookings": {
+      "post": {
+        "operationId": "book",
+        "summary": "创建模拟预约",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "description": "重复相同站点和时段复用现有预约。更换站点或时段需使用改约接口。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{id}": {
+      "patch": {
+        "operationId": "moveBooking",
+        "summary": "原子改约，验证失败保留原预约",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "description": "当前预约编号。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{id}/cancel": {
+      "post": {
+        "operationId": "cancelBooking",
+        "summary": "取消模拟预约",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "description": "重复取消返回当前状态。取消记录保留 cancelled，正常流程恢复选站入口。",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "description": "当前预约编号。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getProfile",
+        "summary": "查看当前模拟资料和完整状态",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "correctProfile",
+        "summary": "通过快捷语句更正一个已填字段",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Correction"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteProfile",
+        "summary": "删除内存中的会话、资料、对话和预约",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "description": "原令牌即刻失效。客户端应清除该演示会话的 sessionStorage 条目。已下载文件由浏览器管理。"
+      }
+    },
+    "/me/export": {
+      "get": {
+        "operationId": "exportProfile",
+        "summary": "下载合成资料和预约 JSON",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Export"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "下载名为 rider-demo.json 的合成数据示例。"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/handoff": {
+      "post": {
+        "operationId": "handoff",
+        "summary": "显示模拟人工转接",
+        "responses": {
+          "200": {
+            "description": "成功，JSON 使用 UTF-8。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "description": "不会向第三方发送资料，也不代表真实受理。仍可导出和删除。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "DemoSession": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Session-Token",
+        "description": "仅本进程生成的短期模拟标识，不得放入 URL。"
+      }
+    },
+    "schemas": {
+      "Id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+      },
+      "CreateSession": {
+        "type": "object",
+        "properties": {
+          "source_channel": {
+            "type": "string",
+            "default": "demo",
+            "description": "已知来源为 poster、qr、share 和 demo，其他值归为 demo。"
+          },
+          "consent_version": {
+            "const": "demo-v1"
+          },
+          "consent_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "adult",
+              "minor"
+            ]
+          }
+        },
+        "required": [
+          "consent_version",
+          "consent_at",
+          "scenario"
+        ],
+        "additionalProperties": false
+      },
+      "Created": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "session_token": {
+            "type": "string",
+            "minLength": 1,
+            "writeOnly": false,
+            "description": "仅本次响应提供。后续仅使用 X-Session-Token 请求头，在本页签 sessionStorage 暂存。"
+          },
+          "state": {
+            "$ref": "#/components/schemas/State"
+          }
+        },
+        "required": [
+          "session_id",
+          "session_token",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "MessageInput": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "enum": [
+              "1998-05",
+              "2001-09",
+              "云杉街道",
+              "晴川街道",
+              "全职",
+              "兼职",
+              "待定",
+              "已有电动车",
+              "暂时没有",
+              "尚未确定",
+              "本周可到岗",
+              "下周可到岗",
+              "做过配送",
+              "初次尝试",
+              "已持有",
+              "办理中",
+              "暂无",
+              "暂不清楚",
+              "了解站点政策",
+              "转人工"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,96}$",
+            "description": "重试须复用同一标识和相同快捷语句。成功重放返回当前状态，不重复记录。"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "Message": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "assistant",
+              "user"
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "Progress": {
+        "type": "object",
+        "properties": {
+          "done": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "total": {
+            "const": 7
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "birth_ym",
+                "area_text",
+                "job_type",
+                "has_ebike",
+                "start_text",
+                "experience_text",
+                "health_cert"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 7
+          }
+        },
+        "required": [
+          "done",
+          "total",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "Policy": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "disclaimer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "body",
+          "source",
+          "disclaimer"
+        ],
+        "additionalProperties": false
+      },
+      "Candidate": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name_token": {
+            "const": "demo-name-a"
+          },
+          "phone_token": {
+            "const": "demo-phone-a"
+          },
+          "display_name": {
+            "const": "示例骑手 A"
+          },
+          "phone_mask": {
+            "const": "演示分机 A"
+          },
+          "birth_ym": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "1998-05",
+              "2001-09",
+              null
+            ]
+          },
+          "area_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "云杉街道",
+              "晴川街道",
+              null
+            ]
+          },
+          "job_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fulltime",
+              "parttime",
+              "undecided",
+              null
+            ]
+          },
+          "has_ebike": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "start_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "本周可到岗",
+              "下周可到岗",
+              null
+            ]
+          },
+          "experience_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "做过配送",
+              "初次尝试",
+              null
+            ]
+          },
+          "health_cert": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "holding",
+              "processing",
+              "none",
+              "unknown",
+              null
+            ]
+          },
+          "source_channel": {
+            "type": "string",
+            "enum": [
+              "poster",
+              "qr",
+              "share",
+              "demo"
+            ]
+          },
+          "station_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "collecting",
+              "complete",
+              "booked",
+              "handoff"
+            ]
+          },
+          "consent_version": {
+            "const": "demo-v1"
+          },
+          "consent_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retention_until": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name_token",
+          "phone_token",
+          "display_name",
+          "phone_mask",
+          "birth_ym",
+          "area_text",
+          "job_type",
+          "has_ebike",
+          "start_text",
+          "experience_text",
+          "health_cert",
+          "source_channel",
+          "station_id",
+          "status",
+          "consent_version",
+          "consent_at",
+          "retention_until",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "description": "仅合成占位资料。实名、电话和身份证件均不在此接口采集。"
+      },
+      "Slot": {
+        "type": "object",
+        "properties": {
+          "slot_start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slot_start",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "Station": {
+        "type": "object",
+        "description": "固定虚构坐标按纬度、经度排列。云杉示例站为 (0, 0.01)，晴川示例站为 (0.01, 0)，风铃示例站为 (0.02, 0.02)。不读取设备位置，不进行真实导航，距离是独立的演示值。",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number",
+            "description": "虚构纬度，仅用于联调。",
+            "examples": [0.0, 0.01, 0.02]
+          },
+          "lng": {
+            "type": "number",
+            "description": "虚构经度，仅用于联调。",
+            "examples": [0.01, 0.0, 0.02]
+          },
+          "distance_km": {
+            "type": "number",
+            "minimum": 0
+          },
+          "open_quota": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "minItems": 2
+          },
+          "directions": {
+            "type": "string"
+          },
+          "arrival": {
+            "type": "string"
+          },
+          "contact": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "lat",
+          "lng",
+          "distance_km",
+          "open_quota",
+          "slots",
+          "directions",
+          "arrival",
+          "contact"
+        ],
+        "additionalProperties": false
+      },
+      "Stations": {
+        "type": "object",
+        "properties": {
+          "stations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Station"
+            }
+          }
+        },
+        "required": [
+          "stations"
+        ],
+        "additionalProperties": false
+      },
+      "BookingInput": {
+        "type": "object",
+        "properties": {
+          "station_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "slot_start": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "station_id",
+          "slot_start"
+        ],
+        "additionalProperties": false
+      },
+      "Booking": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "candidate_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "station_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "station_name": {
+            "type": "string"
+          },
+          "slot_start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "booked",
+              "cancelled"
+            ]
+          },
+          "directions": {
+            "type": "string"
+          },
+          "arrival": {
+            "type": "string"
+          },
+          "contact": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "candidate_id",
+          "station_id",
+          "station_name",
+          "slot_start",
+          "label",
+          "status",
+          "directions",
+          "arrival",
+          "contact"
+        ],
+        "additionalProperties": false
+      },
+      "State": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string"
+          },
+          "quick_replies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "1998-05",
+                "2001-09",
+                "云杉街道",
+                "晴川街道",
+                "全职",
+                "兼职",
+                "待定",
+                "已有电动车",
+                "暂时没有",
+                "尚未确定",
+                "本周可到岗",
+                "下周可到岗",
+                "做过配送",
+                "初次尝试",
+                "已持有",
+                "办理中",
+                "暂无",
+                "暂不清楚"
+              ]
+            }
+          },
+          "progress": {
+            "$ref": "#/components/schemas/Progress"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "show_stations",
+                "booking_confirmed",
+                "handoff",
+                "end_minor"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            },
+            "minItems": 1
+          },
+          "policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Policy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Candidate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "booking": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Booking"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "collecting",
+              "complete",
+              "booked",
+              "handoff",
+              "end_minor"
+            ]
+          }
+        },
+        "required": [
+          "reply",
+          "quick_replies",
+          "progress",
+          "actions",
+          "messages",
+          "policy",
+          "candidate",
+          "booking",
+          "status"
+        ],
+        "additionalProperties": false,
+        "description": "每次成功写入返回当前完整状态。messages 末条是 reply。progress.fields 用于区分未填写与已选尚未确定。"
+      },
+      "Correction": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "field": {
+                "const": "birth_ym"
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "1998-05",
+                  "2001-09"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "field": {
+                "const": "area_text"
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "云杉街道",
+                  "晴川街道"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "field": {
+                "const": "job_type"
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "全职",
+                  "兼职",
+                  "待定"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "field": {
+                "const": "has_ebike"
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "已有电动车",
+                  "暂时没有",
+                  "尚未确定"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "field": {
+                "const": "start_text"
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "本周可到岗",
+                  "下周可到岗"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "field": {
+                "const": "experience_text"
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "做过配送",
+                  "初次尝试"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "field": {
+                "const": "health_cert"
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "已持有",
+                  "办理中",
+                  "暂无",
+                  "暂不清楚"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Export": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "const": true
+          },
+          "exported_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "candidate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Candidate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "booking": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Booking"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "consent_version": {
+            "const": "demo-v1"
+          },
+          "consent_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "demo",
+          "exported_at",
+          "candidate",
+          "booking",
+          "consent_version",
+          "consent_at"
+        ],
+        "additionalProperties": false
+      },
+      "Deleted": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "const": true
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "additionalProperties": false
+      },
+      "Empty": {
+        "type": "object",
+        "maxProperties": 0,
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "invalid_request",
+              "invalid_consent",
+              "invalid_choice",
+              "session_expired",
+              "local_only",
+              "minor_ended",
+              "not_found",
+              "method_not_allowed",
+              "state_conflict",
+              "request_conflict",
+              "slot_unavailable",
+              "body_too_large",
+              "json_required",
+              "internal_error"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false,
+        "description": "仅含固定错误码和可显示的中文消息。不包含提交内容、请求参数或会话标识。"
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "invalid_request / invalid_consent / invalid_choice",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "invalid_request": {
+                "value": {
+                  "code": "invalid_request",
+                  "message": "请求格式不正确，请使用页面提供的选项。"
+                }
+              },
+              "invalid_consent": {
+                "value": {
+                  "code": "invalid_consent",
+                  "message": "请先阅读并同意演示说明，确认时间后再继续。"
+                }
+              },
+              "invalid_choice": {
+                "value": {
+                  "code": "invalid_choice",
+                  "message": "请选择当前步骤提供的示例选项。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "session_expired",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "session_expired": {
+                "value": {
+                  "code": "session_expired",
+                  "message": "演示会话不存在或已过期，请重新开始。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "local_only / minor_ended",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "local_only": {
+                "value": {
+                  "code": "local_only",
+                  "message": "请在本机演示页面内操作。"
+                }
+              },
+              "minor_ended": {
+                "value": {
+                  "code": "minor_ended",
+                  "message": "未成年演示已结束，不能继续填写或预约。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "not_found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "not_found": {
+                "value": {
+                  "code": "not_found",
+                  "message": "未找到对应的演示内容。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error405": {
+        "description": "method_not_allowed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "method_not_allowed": {
+                "value": {
+                  "code": "method_not_allowed",
+                  "message": "当前操作方式不受支持。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "state_conflict / request_conflict / slot_unavailable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "state_conflict": {
+                "value": {
+                  "code": "state_conflict",
+                  "message": "当前步骤不支持此操作，请刷新进度后重试。"
+                }
+              },
+              "request_conflict": {
+                "value": {
+                  "code": "request_conflict",
+                  "message": "本次提交标识已使用，请刷新进度后重试。"
+                }
+              },
+              "slot_unavailable": {
+                "value": {
+                  "code": "slot_unavailable",
+                  "message": "该示例时段不可用，请重新选择。原预约保持不变。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error413": {
+        "description": "body_too_large",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "body_too_large": {
+                "value": {
+                  "code": "body_too_large",
+                  "message": "请求超出演示范围，请只使用示例选项。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error415": {
+        "description": "json_required",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "json_required": {
+                "value": {
+                  "code": "json_required",
+                  "message": "演示只接受 JSON 数据，请从页面重试。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "internal_error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "internal_error": {
+                "value": {
+                  "code": "internal_error",
+                  "message": "本地演示暂时不可用，请稍后重试。"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

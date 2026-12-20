@@ -1,0 +1,22 @@
+services:
+  demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    ports:
+      - "127.0.0.1:${TONG_LU_PORT:-18070}:8080"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 192m
+    cpus: 1.0
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD", "python", "-B", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/', timeout=2).read(80)"]
+      interval: 10s
+      timeout: 4s
+      retries: 3
+      start_period: 4s
